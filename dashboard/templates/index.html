@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini SIEM Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="10">
+</head>
+<body>
+
+<div class="header">
+    🛡️ Mini SIEM – Security Monitoring Dashboard
+</div>
+
+<div class="container">
+    {% for alert in alerts %}
+    <div class="card">
+        <span class="badge 
+            {% if alert.severity == 'HIGH' %}high
+            {% elif alert.severity == 'MEDIUM' %}medium
+            {% else %}low{% endif %}">
+            {{ alert.severity }}
+        </span>
+        <p>{{ alert.text }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="footer">
+    Real-time Threat Monitoring
+</div>
+
+</body>
+</html>
